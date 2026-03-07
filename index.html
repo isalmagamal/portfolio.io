@@ -310,17 +310,34 @@
   .hero-cta   { animation: fadeUp 0.6s ease 0.5s both; }
   .hero-visual{ animation: fadeIn 0.8s ease 0.3s both; }
 
-  @media (max-width: 900px) {
-    nav { padding: 20px 24px; }
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
     .nav-links { display: none; }
-    .hero { grid-template-columns: 1fr; }
-    .hero-left { padding: 100px 24px 40px; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-bottom: 60px; }
+    .hero-divider { display: none; }
+    .hero-left { padding: 100px 20px 40px; }
     .hero-right { display: none; }
-    section { padding: 60px 24px; }
+    .hero-location { left: 20px; bottom: 20px; }
+    .hero-name { font-size: 48px; }
+    .hero-bio { font-size: 14px; }
+    .hero-cta { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .btn-primary { width: 100%; text-align: center; display: block; }
+    section { padding: 60px 20px; }
+    #contact { padding: 60px 20px; }
+    .section-title { font-size: 28px; margin-bottom: 36px; }
+    .exp-item { grid-template-columns: 1fr; gap: 4px; padding: 28px 0; }
+    .exp-meta { padding-top: 0; margin-bottom: 12px; }
+    .exp-role { font-size: 18px; margin-bottom: 10px; }
     .skills-grid { grid-template-columns: 1fr; }
-    .cert-row { grid-template-columns: 1fr; }
-    .exp-item { grid-template-columns: 1fr; gap: 8px; }
-    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .skill-card { padding: 28px 20px; }
+    .skill-card[style*="span 3"] { grid-column: span 1 !important; }
+    .cert-row { grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+    .cert-card { padding: 20px; }
+    .contact-headline { font-size: 28px; }
+    .contact-links { flex-direction: column; align-items: stretch; gap: 12px; }
+    .contact-link { justify-content: center; padding: 16px 20px; }
+    #contact::before { font-size: 80px; }
+    footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
   }
 </style>
 </head>
@@ -520,8 +537,8 @@
   <div class="section-label">Let's Connect</div>
   <h2 class="contact-headline">Ready to build<br><em>something great?</em></h2>
   <div class="contact-links">
-    <a href="mailto:salmagamal1515@gmail.com" class="contact-link">
-      <span>✉</span> salmagamal1515@gmail.com
+    <a href="/cdn-cgi/l/email-protection#d6a5b7babbb7b1b7bbb7bae7e3e7e396b1bbb7bfbaf8b5b9bb" class="contact-link">
+      <span>✉</span> <span class="__cf_email__" data-cfemail="6f1c0e03020e080e020e035e5a5e5a2f08020e0603410c0002">[email&#160;protected]</span>
     </a>
     <a href="tel:+201025429922" class="contact-link">
       <span>📞</span> +20 102 542 9922
@@ -537,7 +554,7 @@
   <p>Alexandria, Egypt</p>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -547,12 +564,4 @@
     });
   }, { threshold: 0.1 });
 
-  document.querySelectorAll('.exp-item, .skill-card, .cert-card').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-    observer.observe(el);
-  });
-</script>
-</body>
-</html>
+  document.querySelectorAll(
